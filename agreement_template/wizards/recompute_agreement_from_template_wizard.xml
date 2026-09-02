@@ -1,0 +1,32 @@
+<odoo>
+    <record id="recompute_agreement_from_template_form_view" model="ir.ui.view">
+        <field name="name">Recompute Agreement From Template</field>
+        <field name="model">recompute.agreement.from.template.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="agreement_id" />
+                    <field name="template_id" />
+                </group>
+                <p>
+                    The content this agreement got from its template (for example
+                    lines or sections, depending on the installed modules) is
+                    removed and copied again from the template. Changes made to that
+                    content on this agreement are lost. The agreement header
+                    (partner, dates, code) is kept.
+                    <ul />
+                </p>
+
+                <footer>
+                    <button
+                        name="action_recompute_from_template"
+                        string="Reset From Template"
+                        class="btn-primary"
+                        type="object"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
