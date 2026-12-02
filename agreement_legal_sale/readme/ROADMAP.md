@@ -1,1 +1,1 @@
-The roadmap is documented on <https://github.com/OCA/contract/issues>.
+The roadmap is documented on <https://github.com/OCA/agreement/issues>.
