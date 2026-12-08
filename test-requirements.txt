@@ -1,1 +1,2 @@
 odoo-addon-agreement @ git+https://github.com/oca/agreement.git@refs/pull/141/head#subdirectory=agreement
+odoo-addon-agreement_template @ git+https://github.com/oca/agreement.git@refs/pull/134/head#subdirectory=agreement_template
