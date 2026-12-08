@@ -68,7 +68,12 @@ class Agreement(models.Model):
                 lambda a: a.activity_type_id == activity_type
             ):
                 continue
-            reviewer = agreement.user_id or agreement.write_uid or agreement.create_uid
+            # Transgenia: `user_id` llega a `agreement` con OCA/agreement#141 (sin
+            # fusionar); sin él, leerlo lanza AttributeError y tumba el cron.
+            responsible = (
+                agreement.user_id if "user_id" in agreement._fields else False
+            )
+            reviewer = responsible or agreement.write_uid or agreement.create_uid
             agreement.activity_schedule(
                 "agreement_termination.mail_activity_review_agreement",
                 user_id=reviewer.id,
