@@ -50,6 +50,7 @@
                             <field name="signature_date" />
                             <field name="start_date" />
                             <field name="end_date" />
+                            <field name="user_id" widget="many2one_avatar_user" />
                             <field
                                 name="company_id"
                                 groups="base.group_multi_company"
@@ -93,6 +94,12 @@
                 />
                 <field name="partner_id" />
                 <separator />
+                <filter
+                    name="my_agreements"
+                    string="My Agreements"
+                    domain="[('user_id', '=', uid)]"
+                />
+                <separator />
                 <filter name="sale" string="Sale" domain="[('domain', '=', 'sale')]" />
                 <filter
                     name="purchase"
@@ -110,6 +117,11 @@
                         name="partner_groupby"
                         string="Partner"
                         context="{'group_by': 'partner_id'}"
+                    />
+                    <filter
+                        name="user_groupby"
+                        string="Responsible"
+                        context="{'group_by': 'user_id'}"
                     />
                     <filter
                         name="commercial_partner_groupby"
