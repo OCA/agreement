@@ -3,7 +3,8 @@
 1. Go to *Agreements \> Agreements* and click *New*.
 2. Enter the *Agreement Name* and the *Code*. The code must be unique per
    commercial entity and company. Agreements are displayed as
-   `[code] name` everywhere.
+   `[code] name` everywhere. If an *Agreement Code Sequence* is configured
+   in the settings, the code is read-only and assigned when you save.
 3. Select the *Partner*. You can pick a contact person of a company: the
    company is then shown as *Commercial Entity* above the partner.
 4. Choose the *Domain*: *Sale* for agreements with customers, *Purchase* for
@@ -43,7 +44,8 @@ also include the agreements of the partner's contacts, see *Configuration*.
 ## Duplicate and archive agreements
 
 - *Actions \> Duplicate* copies an agreement. As the code must be unique,
-  the copy gets the code of the original followed by *(copy)*.
+  the copy gets the code of the original followed by *(copy)*, or the
+  next number if an *Agreement Code Sequence* is configured.
 - *Actions \> Archive* hides an agreement without deleting it. Archived
   agreements are shown with the *Archived* filter and can be unarchived
   from there.

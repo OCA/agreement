@@ -19,6 +19,13 @@ Go to *Agreements \> Configuration \> Settings* (Manager role required).
 
 ![Agreements settings](../static/description/screenshot_settings.png)
 
+- *Numbering* lets you select an *Agreement Code Sequence* per company.
+  Only sequences with the sequence code `agreement` are offered; a sequence
+  created from this field gets that code automatically.
+  When a sequence is set, the code of new agreements is taken from it on
+  save and the *Code* field is read-only. Agreements created with a code
+  by an import or by another module keep that code and do not use up a
+  number. Leave the setting empty to enter the codes manually.
 - *Advanced Features* offers shortcuts to the agreement types and agreement
   templates and lets you install the extension modules for signatures,
   termination, stages, hierarchical types, revisions and legal content.

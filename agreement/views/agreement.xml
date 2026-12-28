@@ -30,7 +30,12 @@
                     </div>
                     <group name="main">
                         <group name="left">
-                            <field name="code" />
+                            <field name="is_code_automatic" invisible="True" />
+                            <field
+                                name="code"
+                                readonly="is_code_automatic"
+                                required="not is_code_automatic"
+                            />
                             <field
                                 name="commercial_partner_id"
                                 invisible="not commercial_partner_id or commercial_partner_id == partner_id"

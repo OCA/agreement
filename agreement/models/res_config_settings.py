@@ -47,3 +47,8 @@ class ResConfigSettings(models.TransientModel):
     module_agreement_legal_content = fields.Boolean(
         help="Add legal content to agreements"
     )
+
+    agreement_sequence_id = fields.Many2one(
+        related="company_id.agreement_sequence_id",
+        readonly=False,
+    )

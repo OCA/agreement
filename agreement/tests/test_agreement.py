@@ -2,6 +2,7 @@
 # Copyright 2021 Sergio Teruel - Tecnativa
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html)
 
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
 
@@ -47,3 +48,43 @@ class TestAgreement(TransactionCase):
         agreement2 = self.agreement.copy()
         self.assertEqual(agreement1.code, "Test Code")
         self.assertEqual(agreement2.code, f"{self.agreement.code} (copy)")
+
+    def test_code_manual(self):
+        """Without a sequence on the company the code is entered by the user."""
+        self.assertFalse(self.agreement.is_code_automatic)
+        form = Form(self.env["agreement"])
+        form.name = "Manual"
+        form.code = "MANUAL"
+        form.partner_id = self.env.company.partner_id
+        self.assertEqual(form.save().code, "MANUAL")
+
+    def test_code_sequence(self):
+        """With a sequence on the company the code is always set on create."""
+        self.env.company.agreement_sequence_id = self.env["ir.sequence"].create(
+            {"name": "Agreement", "code": "agreement", "prefix": "AGR-", "padding": 3}
+        )
+        # a discarded form does not use up a number
+        form = Form(self.env["agreement"])
+        self.assertTrue(form._get_modifier("code", "readonly"))
+        self.assertFalse(form._get_modifier("code", "required"))
+        form = Form(self.env["agreement"])
+        form.name = "Automatic"
+        form.partner_id = self.env.company.partner_id
+        agreement = form.save()
+        self.assertEqual(agreement.code, "AGR-001")
+        self.assertEqual(agreement.copy().code, "AGR-002")
+        # a code given explicitly is kept and does not use up a number
+        agreement = self.env["agreement"].create({"name": "Given", "code": "GIVEN"})
+        self.assertEqual(agreement.code, "GIVEN")
+        agreement = self.env["agreement"].create({"name": "Not given"})
+        self.assertEqual(agreement.code, "AGR-003")
+        # the numbering of the selected company applies, not the user's
+        company = self.env["res.company"].create({"name": "Manual codes"})
+        form = Form(self.env["agreement"])
+        form.company_id = company
+        self.assertFalse(form._get_modifier("code", "readonly"))
+        self.assertTrue(form._get_modifier("code", "required"))
+        form.name = "Other company"
+        form.code = "OTHER"
+        form.partner_id = company.partner_id
+        self.assertEqual(form.save().code, "OTHER")
