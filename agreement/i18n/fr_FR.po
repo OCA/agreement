@@ -524,6 +524,11 @@ msgid "Settings"
 msgstr ""
 
 #. module: agreement
+#: model:ir.model.fields,field_description:agreement.field_res_config_settings__agreement_show_child_agreements
+msgid "Show Agreements of Child Contacts"
+msgstr ""
+
+#. module: agreement
 #: model:ir.model.fields,field_description:agreement.field_agreement__signature_date
 #: model_terms:ir.ui.view,arch_db:agreement.agreement_search
 msgid "Signature Date"
@@ -556,6 +561,20 @@ msgstr ""
 #: model:ir.model.fields,help:agreement.field_res_config_settings__module_agreement_termination
 #: model_terms:ir.ui.view,arch_db:agreement.res_config_settings_view_form
 msgid "Term dates, notices and termination tracking for agreements"
+msgstr ""
+
+#. module: agreement
+#: model:ir.model.fields,help:agreement.field_res_config_settings__agreement_show_child_agreements
+msgid ""
+"The Agreements smart button of a contact also counts and opens the "
+"agreements of its child contacts."
+msgstr ""
+
+#. module: agreement
+#: model_terms:ir.ui.view,arch_db:agreement.res_config_settings_view_form
+msgid ""
+"The Agreements smart button of a contact also shows the agreements of its "
+"child contacts"
 msgstr ""
 
 #. module: agreement
@@ -629,12 +648,6 @@ msgstr ""
 #. module: agreement
 #: model:ir.model.fields,help:agreement.field_agreement__start_date
 msgid "When the agreement starts."
-msgstr ""
-
-#. module: agreement
-#. odoo-python
-#: code:addons/agreement/models/agreement.py:0
-msgid "purchase"
 msgstr ""
 
 #~ msgid "This agreement code already exists for this partner!"

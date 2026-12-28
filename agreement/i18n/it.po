@@ -524,6 +524,11 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #. module: agreement
+#: model:ir.model.fields,field_description:agreement.field_res_config_settings__agreement_show_child_agreements
+msgid "Show Agreements of Child Contacts"
+msgstr ""
+
+#. module: agreement
 #: model:ir.model.fields,field_description:agreement.field_agreement__signature_date
 #: model_terms:ir.ui.view,arch_db:agreement.agreement_search
 msgid "Signature Date"
@@ -557,6 +562,20 @@ msgstr "Modelli"
 #: model_terms:ir.ui.view,arch_db:agreement.res_config_settings_view_form
 msgid "Term dates, notices and termination tracking for agreements"
 msgstr "Date team, tracciamento avvisi e conclusione per i contratti"
+
+#. module: agreement
+#: model:ir.model.fields,help:agreement.field_res_config_settings__agreement_show_child_agreements
+msgid ""
+"The Agreements smart button of a contact also counts and opens the "
+"agreements of its child contacts."
+msgstr ""
+
+#. module: agreement
+#: model_terms:ir.ui.view,arch_db:agreement.res_config_settings_view_form
+msgid ""
+"The Agreements smart button of a contact also shows the agreements of its "
+"child contacts"
+msgstr ""
 
 #. module: agreement
 #: model:ir.model.constraint,message:agreement.constraint_agreement_code_uniq
@@ -631,11 +650,8 @@ msgstr "Quando termina il contratto."
 msgid "When the agreement starts."
 msgstr "Quando inizia il contratto."
 
-#. module: agreement
-#. odoo-python
-#: code:addons/agreement/models/agreement.py:0
-msgid "purchase"
-msgstr "acquisto"
+#~ msgid "purchase"
+#~ msgstr "acquisto"
 
 #~ msgid "ID used for internal contract tracking."
 #~ msgstr "ID utilizzato per il monitoraggio del contratto interno."
