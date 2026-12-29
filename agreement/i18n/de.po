@@ -409,6 +409,11 @@ msgid "My Activity Deadline"
 msgstr "Meine Aktivitätsfrist"
 
 #. module: agreement
+#: model_terms:ir.ui.view,arch_db:agreement.agreement_search
+msgid "My Agreements"
+msgstr ""
+
+#. module: agreement
 #: model:ir.model.fields,field_description:agreement.field_agreement__name
 #: model:ir.model.fields,field_description:agreement.field_agreement_type__name
 msgid "Name"
@@ -488,6 +493,12 @@ msgstr ""
 #: model:ir.ui.menu,name:agreement.agreement_reporting_menu
 msgid "Reporting"
 msgstr "Berichtswesen"
+
+#. module: agreement
+#: model:ir.model.fields,field_description:agreement.field_agreement__user_id
+#: model_terms:ir.ui.view,arch_db:agreement.agreement_search
+msgid "Responsible"
+msgstr ""
 
 #. module: agreement
 #: model:ir.model.fields,field_description:agreement.field_agreement__activity_user_id
@@ -632,6 +643,11 @@ msgstr ""
 #. module: agreement
 #: model:res.groups,name:agreement.group_agreement_user
 msgid "User"
+msgstr ""
+
+#. module: agreement
+#: model:ir.model.fields,help:agreement.field_agreement__user_id
+msgid "User in charge of this agreement."
 msgstr ""
 
 #. module: agreement
