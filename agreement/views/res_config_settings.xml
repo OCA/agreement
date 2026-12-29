@@ -7,6 +7,20 @@
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <app data-string="Agreements" string="Agreements" name="agreement">
+                    <block title="Numbering">
+                        <setting
+                            id="agreement_sequence_setting"
+                            company_dependent="1"
+                            string="Agreement Code Sequence"
+                            help="Fill the code of new agreements automatically from a sequence. Leave empty to enter the codes manually."
+                        >
+                            <field
+                                name="agreement_sequence_id"
+                                domain="[('code', '=', 'agreement'), ('company_id', 'in', (False, company_id))]"
+                                context="{'default_code': 'agreement', 'default_company_id': company_id, 'default_name': 'Agreement'}"
+                            />
+                        </setting>
+                    </block>
                     <block title="Advanced Features">
                         <setting id="agreement_show_child_agreements_setting">
                             <field name="agreement_show_child_agreements" />

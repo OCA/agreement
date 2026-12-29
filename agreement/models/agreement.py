@@ -16,6 +16,7 @@ class Agreement(models.Model):
     )
 
     code = fields.Char(required=True, tracking=True)
+    is_code_automatic = fields.Boolean(compute="_compute_is_code_automatic")
     name = fields.Char(required=True, tracking=True)
     partner_id = fields.Many2one(
         "res.partner",
@@ -71,6 +72,34 @@ class Agreement(models.Model):
             ("purchase", self.env._("Purchase")),
         ]
 
+    def _get_code_sequence(self, company_id=False):
+        """Return the sequence that numbers the agreements of the company."""
+        company = self.env["res.company"].browse(company_id) or self.env.company
+        return company.sudo().agreement_sequence_id
+
+    @api.depends("company_id")
+    def _compute_is_code_automatic(self):
+        for rec in self:
+            rec.is_code_automatic = bool(rec._get_code_sequence(rec.company_id.id))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Take a missing code from the sequence of the company, if one is set.
+
+        A code given explicitly (import, other modules) is kept and does not
+        use up a number.
+        """
+        for vals in vals_list:
+            if vals.get("code"):
+                continue
+            company_id = vals.get("company_id") or self.env.context.get(
+                "default_company_id"
+            )
+            sequence = self._get_code_sequence(company_id)
+            if sequence:
+                vals["code"] = sequence.next_by_id()
+        return super().create(vals_list)
+
     @api.depends("partner_id")
     def _compute_commercial_partner_id(self):
         for rec in self:
@@ -94,5 +123,10 @@ class Agreement(models.Model):
         default = dict(default or {})
         if default.get("code", False):
             return super().copy(default)
-        default.setdefault("code", self.env._("%(code)s (copy)", code=self.code))
+        company_id = default.get("company_id", self.company_id.id)
+        if self._get_code_sequence(company_id):
+            # create() takes the next number of the sequence
+            default["code"] = False
+        else:
+            default["code"] = self.env._("%(code)s (copy)", code=self.code)
         return super().copy(default)
